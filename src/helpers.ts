@@ -335,26 +335,26 @@ function scanLastPossibleEmStrongDelClosers(src: string): EmStrongDelCloserHintF
   const lastPossibleEmStrongCloserIndex: LastPossibleEmStrongCloserIndex = { '*': -1, _: -1 };
   let lastPossibleDelCloserIndex = -1;
   const len = src.length;
-  for (let i = 0; i < len; i++) {
-    const ch = src[i];
-    if (ch !== '*' && ch !== '_' && ch !== '~') {
-      continue;
-    }
-    // A leading run has no predecessor, same as one after a line break.
-    const prev = i === 0 ? '\n' : src[i - 1];
-    let j = i + 1;
-    while (j < len && src[j] === ch) {
-      j++;
-    }
-    if (prev !== ' ' && prev !== '\t' && prev !== '\n' && prev !== '\r' && prev !== '\f') {
-      if (ch === '~') {
-        lastPossibleDelCloserIndex = i;
-      } else {
-        lastPossibleEmStrongCloserIndex[ch] = i;
+    for (let i = 0; i < len; i++) {
+      const ch = src[i];
+      if (ch !== '*' && ch !== '_' && ch !== '~') {
+        continue;
       }
+      // A leading run has no predecessor, same as one after a line break.
+      const prev = i === 0 ? '\n' : src[i - 1];
+      let j = i + 1;
+      while (j < len && src[j] === ch) {
+        j++;
+      }
+      if (prev !== ' ' && prev !== '\t' && prev !== '\n' && prev !== '\r' && prev !== '\f') {
+        if (ch === '~') {
+          lastPossibleDelCloserIndex = i;
+        } else {
+          lastPossibleEmStrongCloserIndex[ch] = i;
+        }
+      }
+      i = j - 1;
     }
-    i = j - 1;
-  }
   return {
     maskedSrc: src,
     lastPossibleEmStrongCloserIndex,
