@@ -1,0 +1,5 @@
+{
+  "defect_closed": true,
+  "behaviour_change": false,
+  "tests_run": "npm run build:esbuild && npm run test:unit; exit code: 0; passed."
+}
