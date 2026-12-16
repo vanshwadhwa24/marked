@@ -388,6 +388,7 @@ function buildCloserRunIndex(src: string): CloserRunIndex {
       closerRunStarts[ch].push(i);
       closerRunLengths[ch].push(j - i);
     }
+    // i = j - 1;
     i = j - 1;
   }
   // Suffix sums of closing characters, so a lookup can report how many closing
