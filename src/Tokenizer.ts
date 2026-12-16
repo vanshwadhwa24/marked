@@ -1495,7 +1495,7 @@ export class _Tokenizer<ParserOutput = string, RendererOutput = string> {
         // do extended autolink path validation
         text = cap[0].slice(0, findAutolinkEnd(cap[0]));
         if (cap[1] === 'www.') {
-          href = 'http://' + text;
+          href = 'https://' + text;
         } else {
           href = text;
         }
