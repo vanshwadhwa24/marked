@@ -18,7 +18,10 @@ export function _getDefaults<ParserOutput = string, RendererOutput = string>(): 
   };
 }
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export let _defaults: MarkedOptions<any, any> = _getDefaults();
+let _defaults: MarkedOptions<any, any> = _getDefaults();
+
+export { _defaults };
+
 
 export function changeDefaults<ParserOutput = string, RendererOutput = string>(newDefaults: MarkedOptions<ParserOutput, RendererOutput>) {
   _defaults = newDefaults;
