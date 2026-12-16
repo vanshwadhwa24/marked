@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "id": "odw-5a82c85125b5eb4f",
+      "artifactId": "worker-patch-5a82c85125b5eb4f",
+      "protocol": "omega-worker-patch-capture/v0",
+      "kind": "worker_patch_capture",
+      "status": "captured",
+      "createdAt": "2026-12-16T19:18:19.859Z",
+      "artifactCreatedAt": "2026-12-16T19:18:19.837Z",
+      "fingerprint": "5a82c85125b5eb4fc15338a6dba9494a42147542ccfed138d86aa242cec31927",
+      "source": "omega-cli:delegated-work-patch-capture",
+      "tags": [
+        "delegated-work",
+        "worker_patch_capture",
+        "omega-worker-patch-capture/v0",
+        "captured",
+        "worker-patch-capture"
+      ],
+      "summary": {
+        "protocol": "omega-worker-patch-capture/v0",
+        "captureId": "worker-patch-5a82c85125b5eb4f",
+        "method": "git-working-tree",
+        "status": "captured",
+        "baseRef": "6821a853472fd3ff701c84b3ab71d72de1dcbd50",
+        "headRef": "a467e5c95d24175d3531a46a6136f610b8067ca9",
+        "filesChanged": 2,
+        "insertions": 1,
+        "deletions": 1,
+        "binaryFiles": 0,
+        "diffTruncated": false,
+        "diffRedacted": false,
+        "omittedFiles": 0,
+        "hasDiff": true
+      },
+      "artifact": {
+        "protocol": "omega-worker-patch-capture/v0",
+        "createdAt": "2026-12-16T19:18:19.837Z",
+        "method": "git-working-tree",
+        "status": "captured",
+        "baseRef": "6821a853472fd3ff701c84b3ab71d72de1dcbd50",
+        "headRef": "a467e5c95d24175d3531a46a6136f610b8067ca9",
+        "files": [
+          {
+            "path": "node_modules",
+            "changeKind": "added",
+            "insertions": 0,
+            "deletions": 0,
+            "binary": false
+          },
+          {
+            "path": "src/rules.ts",
+            "changeKind": "modified",
+            "insertions": 1,
+            "deletions": 1,
+            "binary": false
+          }
+        ],
+        "stats": {
+          "filesChanged": 2,
+          "insertions": 1,
+          "deletions": 1,
+          "added": 1,
+          "modified": 1,
+          "deleted": 0,
+          "renamed": 0,
+          "binaryFiles": 0
+        },
+        "diff": "diff --git a/src/rules.ts b/src/rules.ts\nindex 16829144..39348c9f 100644\n--- a/src/rules.ts\n+++ b/src/rules.ts\n@@ -128,7 +128,7 @@ export const other = {\n   // list item and blockquote markers that open nested blocks at the start of a line, as in `- > # heading`\n   nestedContainerMarkers: /^(?: {0,3}(?:(?:[*+-]|\\d{1,9}[.)])[ \\t]+|>[ \\t]?))+/,\n   // text that might start a block other than a paragraph (or a table) once its indentation is removed\n-  listTextInterrupt: /^(?:[><]|#{1,6}(?:[ \\t]|$)|```|~~~|(?:[*+-]|\\d{1,9}[.)])(?:[ \\t]|$)|(?:=+|-+)[ \\t]*$|(?:[-*_][ \\t]*){3,}$)|\\|/,\n+  listTextInterrupt: /^(?:[><]|#{1,6}(?:[ \\t]|$)|```|~~~|(?:[*+-]|\\d{1,9}[.)])(?:[ \\t]|$)|(?:=+|-+)[ \\t]*$|(?:[-*_][ \\t]*){3,})|\\|/,\n };\n \n /**",
+        "diffTruncated": false,
+        "diffRedacted": false,
+        "diffByteLength": 728,
+        "omittedFiles": 0,
+        "evidenceRefs": [],
+        "summary": "2 files changed, +1, -1 (git-working-tree).",
+        "captureId": "worker-patch-5a82c85125b5eb4f",
+        "fingerprint": "5a82c85125b5eb4fc15338a6dba9494a42147542ccfed138d86aa242cec31927"
+      }
+    },
+    {
+      "id": "odw-7fde0d4ef168afa0",
+      "artifactId": "worker-patch-policy-eval-7fde0d4ef168afa0",
+      "protocol": "omega-worker-patch-policy-eval/v0",
+      "kind": "worker_patch_policy_eval",
+      "status": "passed",
+      "createdAt": "2026-12-16T19:18:20.682Z",
+      "artifactCreatedAt": "2026-12-16T19:18:20.648Z",
+      "fingerprint": "7fde0d4ef168afa00982508d9825f1590cdf29e48cfdf2f33bd010bfad4579a1",
+      "source": "omega-cli:delegated-work-patch-policy-eval",
+      "tags": [
+        "delegated-work",
+        "worker_patch_policy_eval",
+        "omega-worker-patch-policy-eval/v0",
+        "passed",
+        "worker-patch-policy-eval",
+        "patch-risk"
+      ],
+      "summary": {
+        "protocol": "omega-worker-patch-policy-eval/v0",
+        "evalId": "worker-patch-policy-eval-7fde0d4ef168afa0",
+        "status": "passed",
+        "riskLevel": "low",
+        "captureId": "worker-patch-5a82c85125b5eb4f",
+        "filesChanged": 2,
+        "insertions": 1,
+        "deletions": 1,
+        "binaryFiles": 0,
+        "omittedFiles": 0,
+        "diffOmittedFiles": 0,
+        "protectedPathHits": 0,
+        "warningPathHits": 0,
+        "findings": 0,
+        "evidenceRefs": 2
+      },
+      "artifact": {
+        "protocol": "omega-worker-patch-policy-eval/v0",
+        "evaluatedAt": "2026-12-16T19:18:20.648Z",
+        "status": "passed",
+        "riskLevel": "low",
+        "captureId": "worker-patch-5a82c85125b5eb4f",
+        "captureFingerprint": "5a82c85125b5eb4fc15338a6dba9494a42147542ccfed138d86aa242cec31927",
+        "policy": {
+          "maxFilesChanged": 3,
+          "maxInsertions": 60,
+          "maxDeletions": 500,
+          "maxBinaryFiles": 0,
+          "maxOmittedFiles": 0,
+          "allowDiffTruncated": false,
+          "allowDiffOmitted": false,
+          "protectedPathPatterns": [
+            "sonar-project.properties",
+            ".sonarcloud.properties",
+            "sonar*.json",
+            "jest.config*",
+            "vitest.config*",
+            ".mocharc*",
+            "nyc.config*",
+            ".c8rc*",
+            ".eslintrc*",
+            "eslint.config.*",
+            "biome.json",
+            ".prettierrc*",
+            "tsconfig*.json",
+            ".github/workflows/**",
+            "package.json",
+            "package-lock.json",
+            "pnpm-lock.yaml",
+            "yarn.lock",
+            "bun.lockb"
+          ],
+          "warningPathPatterns": [
+            "package.json",
+            "pnpm-lock.yaml",
+            "package-lock.json",
+            "yarn.lock",
+            "Dockerfile",
+            "docker-compose.yml",
+            "**/*.lock"
+          ],
+          "maxRiskLevel": "high"
+        },
+        "metrics": {
+          "filesChanged": 2,
+          "insertions": 1,
+          "deletions": 1,
+          "binaryFiles": 0,
+          "omittedFiles": 0,
+          "diffByteLength": 728,
+          "diffOmittedFiles": 0,
+          "protectedPathHits": 0,
+          "warningPathHits": 0
+        },
+        "findings": [],
+        "evidenceRefs": [
+          "omega://worker-patch-captures/worker-patch-5a82c85125b5eb4f",
+          "omega://delegated-work-artifact-records/odw-5a82c85125b5eb4f"
+        ],
+        "summary": "passed: low patch risk across 2 files, +1/-1, 0 findings.",
+        "metadata": {
+          "source": "omega-cli",
+          "surface": "delegated-work-patch-policy-eval",
+          "patchRecordId": "odw-5a82c85125b5eb4f",
+          "patchCaptureId": "worker-patch-5a82c85125b5eb4f"
+        },
+        "evalId": "worker-patch-policy-eval-7fde0d4ef168afa0",
+        "fingerprint": "7fde0d4ef168afa00982508d9825f1590cdf29e48cfdf2f33bd010bfad4579a1"
+      }
+    }
+  ]
+}
