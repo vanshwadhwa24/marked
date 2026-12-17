@@ -589,7 +589,7 @@ const reflinkSearch = edit('reflink|nolink(?!\\()', 'g')
   .getRegex();
 
 const _caseInsensitiveProtocol = /[hH][tT][tT][pP][sS]?|[fF][tT][pP]/;
-const _emailDomain = /[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])(?![\w-])/;
+const _emailDomain = /[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![\w-])/;
 const _extendedEmail = edit(/[A-Za-z0-9._+-]+@domain/).replace('domain', _emailDomain).getRegex();
 const _extendedEmailProtocol = edit(/(?:mailto:email|xmpp:email(?:\/[A-Za-z0-9@.]+)?)/)
   .replace(/email/g, _extendedEmail)
@@ -651,9 +651,9 @@ const inlinePedantic: Record<InlineKeys, RegExp> = {
 // single forward scan finds them for the whole run, including in breaks mode.
 function gfmText(withEmails: boolean) {
   return edit(/^(?:emailHead[^a-zA-Z0-9](?=emailProtocol)|(`+|~+|[^`~])(?:(?=[`~])|(?= {2,}\n)|emailAhead[\s\S]*?(?:(?=[\\<!\[`*~_]|\b_|protocolStart(?:protocol):\/\/|wwwStart|$)|[^ ](?= {2,}\n)|[^a-zA-Z0-9](?=emailProtocol)emailTail)))/)
-    .replace('emailHead', withEmails ? /[A-Za-z0-9.+-]+(?=@)/ : '')
-    .replace('emailAhead', withEmails ? /(?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)/ : '')
-    .replace('emailTail', withEmails ? /[^a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-](?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)/ : '')
+    .replace('emailHead', withEmails ? /[A-Za-z0-9.+-]+(?=@)|/ : '')
+    .replace('emailAhead', withEmails ? /(?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)|/ : '')
+    .replace('emailTail', withEmails ? /|[^a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-](?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)/ : '')
     // GFM: a protocol autolink does not start right after a letter, which would make that letter part of
     // the scheme. Without lookbehind support, keep stopping at every `protocol://`.
     .replace('protocolStart', supportsLookbehind ? '(?<![a-zA-Z])' : '')
