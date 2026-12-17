@@ -21,5 +21,5 @@ export function _getDefaults<ParserOutput = string, RendererOutput = string>(): 
 export let _defaults: MarkedOptions<any, any> = _getDefaults();
 
 export function changeDefaults<ParserOutput = string, RendererOutput = string>(newDefaults: MarkedOptions<ParserOutput, RendererOutput>) {
-  _defaults = newDefaults;
+  Object.assign(_defaults, newDefaults);
 }
